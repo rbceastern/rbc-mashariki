@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RBC - MASHARIKI</title>
+<style>
+body{font-family:Arial;background:#f4f6f8;margin:0}
+header{color:#fff;padding:15px;text-align:center}
+nav{background:#ffffff;padding:10px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+nav button{margin:5px;padding:10px 18px;border:none;border-radius:6px;cursor:pointer;background:#1f3c88;color:#fff}
+nav button:hover{background:#16306b}
+.container{max-width:1200px;margin:20px auto;background:#fff;padding:20px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+h2{color:#1f3c88}
+label{display:block;margin-top:12px;font-weight:bold}
+input,textarea,select{width:100%;padding:10px;margin-top:6px;border-radius:6px;border:1px solid #ccc}
+.primary{background:#1f3c88;color:#fff}
+.primary:hover{background:#16306b}
+.danger{background:#c0392b;color:#fff}
+.danger:hover{background:#992d22}
+.success{background:#27ae60;color:#fff}
+button{cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:15px}
+th,td{border:1px solid #ddd;padding:10px}
+th{background:#f0f3f8}
+.hidden{display:none}
+.alert{padding:12px;border-radius:6px;margin-top:15px}
+.alert-success{background:#eafaf1;color:#1e8449}
+.alert-error{background:#fdecea;color:#922b21}
+.dark body{background:#111}
+.dark .container{background:#222;color:#eee}
+.dark nav{background:#1b1b1b}
+.dark nav button{background:#333}
+</style>
+</head>
+<body>
+<header style="background:linear-gradient(90deg,#1f3c88,#3f6ad8,#6fa8ff)">
+<h1>RBC - MASHARIKI</h1>
+<p><strong>"RBC - Mashariki, Ofisi Kiganjani"</strong></p>
+<p>Final Internal Communication, Reporting & Document System</p>
+</header>
+
+<div class="container" id="loginBox">
+  <div style="text-align:center;margin-bottom:20px">
+    <img id="profileImg" style="width:160px;height:160px;border-radius:50%;border:2px solid #1f3c88;display:none"/>
+    <br/>
+    <input type="file" id="profileUpload" accept="image/*" />
+    <div style="margin-top:8px;font-weight:bold">ADMINISTRATIVE ASSISTANT</div>
+  </div>
+  <input type="password" id="password" placeholder="Enter Password" />
+  <div style="text-align:center;color:#1f3c88;font-weight:bold;cursor:pointer" id="loginBtn">Login</div>
+</div>
+
+<div class="container hidden" id="systemBox">
+  <nav>
+    <button data-show="submit">Submit</button>
+    <button data-show="dashboard">Dashboard</button>
+    <button data-show="stats">Statistics</button>
+    <button data-show="summary">Summaries</button>
+    <button data-show="settings">Settings</button>
+  </nav>
+
+  <div id="settings" class="hidden">
+    <h2>Settings</h2>
+    <button id="toggleTheme">Theme: Dark / Light</button>
+    <h3>Profile Picture</h3>
+    <input type="file" id="profileUpload2" accept="image/*" />
+    <button id="removePic">Remove Picture</button>
+    <h3>Account</h3>
+    <button id="logoutBtn">Logout</button>
+  </div>
+
+  <div id="submit">
+    <h2>FOMU YA KUTUMA & KUPOKEA TAARIFA</h2>
+    <label>Klasta / Eneo</label>
+    <select id="cluster"><option>Dar es salaam</option><option>Kibaha</option><option>Bagamoyo</option><option>Mkuranga</option><option>Gairo</option><option>Kidodi</option><option>Mbingu</option><option>Kisarawe</option><option>Naliendele</option><option>Mkululu</option><option>Dumila</option><option>Mang’ula</option><option>Masasi</option><option>Chalinze</option><option>Michiga</option><option>Mtwara</option><option>Mjini</option><option>Chilala</option></select>
+    <label>Jina la Mtoa Taarifa</label><input id="sender" />
+    <label>Jina la Mpokea Taarifa</label><input id="receiver" />
+    <label>Position</label>
+    <select id="position"><option>Muumini</option><option>CGF</option><option>ATC</option><option>Afisa wa Baraza</option><option>CIC</option><option>RIC</option><option>RGF</option></select>
+    <label>Aina ya Taarifa</label>
+    <select id="type"><option>Report</option><option>Message</option><option>Other</option></select><label>Maelezo ya Other</label><input id="otherType" placeholder="Eleza aina ya taarifa"/>
+    <label>Maelezo ya Taarifa</label><textarea id="details"></textarea>
+    <label>Maoni ya Jamii</label><textarea id="comments"></textarea>
+    <label>Hali (Status)</label>
+    <select id="status"><option>Imepokelewa</option><option>Inaendelea</option><option>Imejibiwa</option></select>
+    <button id="saveBtn" class="primary" style="width:100%;padding:16px;font-size:18px">💾 Hifadhi</button><div id="formAlert"></div>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <h2>Dashboard ya Taarifa</h2>
+    <table><thead><tr><th>Klasta</th><th>Mtoa</th><th>Mpokea</th><th>Position</th><th>Aina</th><th>Status</th><th>Actions</th></tr></thead><tbody id="reportTable"></tbody>
+    </table>
+  </div>
+
+  <div id="stats" class="hidden"><table><tbody id="statsTable"></tbody></table></div>
+  <div id="summary" class="hidden"><ul id="summaryList"></ul></div>
+</div>
+
+<footer style="background:#1f3c88;color:#fff;padding:25px">
+Halmashauri ya Kibaha'i, Kanda ya Mashariki – rbceastern@bahai.or.tz
+</footer>
+
+<script>
+const qs = id=>document.getElementById(id);
+let reports = JSON.parse(localStorage.getItem('reports')||'[]');
+function renderTable(){const tb=qs('reportTable'); if(!tb) return; tb.innerHTML=''; reports.forEach(r=>{tb.innerHTML+=`<tr><td>${r.cluster}</td><td>${r.sender}</td><td>${r.receiver}</td><td>${r.position}</td><td>${r.type}</td><td>${r.status}</td><td><button class="success">✏️</button> <button class="danger">🗑️</button></td></tr>`;});}
+window.addEventListener('load',renderTable);
+ JSON.parse(localStorage.getItem('reports')||'[]');
+
+function show(id){['submit','dashboard','stats','summary','settings'].forEach(k=>{const el=qs(k); if(el) el.classList.add('hidden');}); const t=qs(id); if(t) t.classList.remove('hidden');}
+
+qs('loginBtn').onclick=()=>{ qs('loginBox').classList.add('hidden'); qs('systemBox').classList.remove('hidden'); };
+qs('logoutBtn').onclick=()=>location.reload();
+qs('toggleTheme').onclick=()=>document.body.classList.toggle('dark');
+
+qs('saveBtn').onclick=()=>{const r={cluster:qs('cluster').value,sender:qs('sender').value,receiver:qs('receiver').value,position:qs('position').value,type:qs('type').value,details:qs('details').value,comments:qs('comments').value,status:qs('status').value};reports.push(r);localStorage.setItem('reports',JSON.stringify(reports));renderTable();document.getElementById('formAlert').innerHTML='<div class="alert alert-success">✔️ Taarifa imehifadhiwa kikamilifu</div>';};
+
+// profile
+function loadImg(){const img=localStorage.getItem('profileImg'); if(img){qs('profileImg').src=img; qs('profileImg').style.display='block';}}
+qs('profileUpload').onchange=e=>{const r=new FileReader(); r.onload=ev=>{localStorage.setItem('profileImg',ev.target.result); loadImg();}; r.readAsDataURL(e.target.files[0]);};
+qs('profileUpload2').onchange=qs('profileUpload').onchange;
+qs('removePic').onclick=()=>{localStorage.removeItem('profileImg'); qs('profileImg').style.display='none';};
+window.onload=loadImg;
+
+document.querySelectorAll('nav button[data-show]').forEach(b=>b.onclick=()=>show(b.dataset.show));
+</script>
+</body>
+</html>
